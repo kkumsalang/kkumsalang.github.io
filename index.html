@@ -1,325 +1,71 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>kkumsalang | 1학년 개발 노트</title>
-  <style>
-    :root {
-      --bg: #f6f5ef;
-      --paper: #fff;
-      --ink: #182b25;
-      --muted: #52645d;
-      --accent: #145c46;
-      --mint: #dff3e7;
-      --line: #d5ded6;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      line-height: 1.65;
-    }
-
-    a { color: var(--accent); }
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 3px solid #267a61;
-      outline-offset: 4px;
-    }
-
-    .wrap { width: min(1080px, calc(100% - 32px)); margin: auto; }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 24px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav a { text-decoration: none; font-weight: 700; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      align-items: center;
-      gap: 36px;
-      padding: 74px 0 50px;
-    }
-
-    .label {
-      color: var(--accent);
-      font-size: .85rem;
-      font-weight: 800;
-      letter-spacing: .07em;
-    }
-
-    h1, h2, h3, p { margin: 0 0 12px; }
-
-    h1 {
-      font-size: clamp(2.25rem, 6vw, 4.6rem);
-      line-height: 1.12;
-      letter-spacing: -.055em;
-      margin: 14px 0 22px;
-    }
-
-    h2 { font-size: clamp(1.65rem, 4vw, 2.35rem); letter-spacing: -.04em; }
-    .intro { max-width: 50ch; color: var(--muted); }
-    .hero-note { background: var(--mint); padding: 28px; border-radius: 20px; }
-    .hero-note ul { padding-left: 20px; margin-bottom: 0; }
-
-    .cta {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 10px 18px;
-      border-radius: 9px;
-      background: var(--accent);
-      color: white;
-      text-decoration: none;
-      font-weight: 750;
-    }
-
-    main > section { margin-bottom: 60px; }
-    .section-intro { color: var(--muted); margin-bottom: 20px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .card, .plan {
-      padding: 22px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-    }
-
-    .card p { color: var(--muted); }
-    .card p:last-child { margin-bottom: 0; }
-
-    .tags {
-      color: var(--accent) !important;
-      font-size: .86rem;
-      font-weight: 700;
-    }
-
-    .plan-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    #progressText { font-weight: 800; color: var(--accent); }
-
-    progress {
-      display: block;
-      width: 100%;
-      height: 14px;
-      margin: 14px 0 18px;
-      accent-color: var(--accent);
-    }
-
-    .goal {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 12px 0;
-      border-top: 1px solid var(--line);
-      cursor: pointer;
-    }
-
-    .goal input { margin-top: 6px; accent-color: var(--accent); }
-    .goal input:checked + span { text-decoration: line-through; }
-
-    button {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--ink);
-      padding: 7px 12px;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    footer {
-      padding: 22px 0 32px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-    }
-
-    @media (max-width: 720px) {
-      .hero, .grid { grid-template-columns: 1fr; }
-      .hero { padding: 48px 0 24px; gap: 22px; }
-      main > section { margin-bottom: 42px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kkumsalang | 1학년 개발 노트</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--line:#34415d;--text:#f1f4fc;--muted:#b6c2db;--accent:#99baff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 84% 0,#223259 0,transparent 37rem),var(--bg);color:var(--text);font:16px/1.65 system-ui,'Malgun Gothic',sans-serif}a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{width:min(1060px,calc(100% - 36px));margin:auto}nav,nav div,.plan-head{display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap}nav{padding:20px 0;border-bottom:1px solid var(--line)}nav a{text-decoration:none;font-weight:700}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center;padding-top:66px}.label{font:700 .82rem/1.5 monospace;letter-spacing:.13em;color:var(--accent)}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(2.2rem,6.4vw,4.5rem);line-height:1.13;letter-spacing:-.055em;margin:14px 0 20px}h2{font-size:clamp(1.55rem,4vw,2.2rem);letter-spacing:-.04em}p:not(.label){color:var(--muted)}.cta{display:inline-block;margin-top:12px;background:var(--accent);color:#0b1020;border-radius:9px;padding:10px 17px;font-weight:800;text-decoration:none}main section{margin-bottom:58px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card,.plan{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.card p:last-child{margin-bottom:0}.hero .card{border-top:3px solid var(--accent)}.hero ul{padding-left:20px;margin:0;color:var(--muted)}.tag,#progressText{color:var(--accent);font-weight:700}.tag{font-size:.85rem}.goal{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}.goal input{margin-top:6px;accent-color:var(--accent)}.goal input:checked+span{text-decoration:line-through;color:var(--muted)}progress{width:100%;height:14px;display:block;margin:14px 0 18px;accent-color:var(--accent)}button{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}footer{padding:22px 0 32px;border-top:1px solid var(--line);color:var(--muted)}@media(max-width:720px){.hero,.grid{grid-template-columns:1fr}.hero{padding-top:42px;gap:24px}main section{margin-bottom:40px}}
+</style>
 </head>
-
 <body>
-  <header class="wrap">
-    <nav class="nav" aria-label="페이지 메뉴">
-      <a href="#home">kkumsalang.dev</a>
-      <div class="nav-links">
-        <a href="#interests">관심 분야</a>
-        <a href="#roadmap">학습 계획</a>
-        <a href="#hobbies">취미</a>
-      </div>
-    </nav>
-  </header>
+<header class="wrap"><nav aria-label="페이지 메뉴"><a href="#home">kkumsalang.dev</a><div><a href="#interests">관심 분야</a><a href="#roadmap">학습 계획</a><a href="#hobbies">취미</a></div></nav></header>
+<main class="wrap" id="home">
+<section class="hero">
+<div><p class="label">컴퓨터공학과 · 1학년</p><h1>배운 것을<br>직접 만들어 봅니다.</h1><p>안녕하세요, kkumsalang입니다. C와 파이썬으로 프로그래밍 기초를 공부하고 있습니다. 요즘은 직접 웹페이지를 만들면서 웹 개발을 익히고, AI와 모바일 앱 개발에도 관심을 넓혀 가고 있습니다.</p><a class="cta" href="#roadmap">1학년 학습 계획 보기 ↓</a></div>
+<aside class="card"><p class="label">DEVELOPER'S NOTE</p><h2>나의 공부 방식</h2><ul><li>배운 개념을 작은 프로그램으로 만들어 보기</li><li>오류가 나면 입력값을 바꿔 가며 원인 찾기</li><li>완성한 코드가 어떻게 동작하는지 설명해 보기</li></ul></aside>
+</section>
+<section id="interests"><p class="label">01 / INTERESTS</p><h2>관심 분야</h2><p>지금 공부하는 것과 앞으로 도전하고 싶은 분야입니다.</p><div class="grid">
+<article class="card"><h3>웹 개발</h3><p>HTML로 구조를 잡고 CSS로 꾸민 뒤, JavaScript로 사용자 동작에 반응하는 페이지를 만들고 있습니다.</p><span class="tag">HTML · CSS · JavaScript</span></article>
+<article class="card"><h3>AI와 데이터</h3><p>파이썬 기초를 공부하고 있습니다. 앞으로는 야구 기록처럼 익숙한 데이터도 분석해 보고 싶습니다.</p><span class="tag">Python · 데이터 분석 · 머신러닝</span></article>
+<article class="card"><h3>모바일 앱 개발</h3><p>아이디어를 실제로 쓸 수 있는 앱으로 만들어 보고 싶습니다. React Native와 Flutter에 관심이 있습니다.</p><span class="tag">React Native · Flutter</span></article>
+</div></section>
+<section id="roadmap"><p class="label">02 / ROADMAP</p><h2>1학년 학습 계획</h2><p>목표에 체크하면 진행률이 바뀝니다. 체크 상태는 이 브라우저에 저장됩니다.</p><div class="plan">
+<div class="plan-head"><span id="progressText" aria-live="polite">0 / 5 완료 (0%)</span><button id="reset" type="button">체크 초기화</button></div>
+<progress id="progressBar" max="5" value="0" aria-label="학습 목표 진행률"></progress>
+<label class="goal"><input type="checkbox" value="web"><span>HTML·CSS·JavaScript로 반응형 웹사이트 5개 만들기</span></label>
+<label class="goal"><input type="checkbox" value="react"><span>React를 배우고 작은 프로젝트 3개 완성하기</span></label>
+<label class="goal"><input type="checkbox" value="portfolio"><span>프로젝트 5개 이상을 GitHub 포트폴리오에 정리하기</span></label>
+<label class="goal"><input type="checkbox" value="algorithm"><span>알고리즘과 자료구조 문제 50개 풀기</span></label>
+<label class="goal"><input type="checkbox" value="team"><span>개발 커뮤니티나 동아리에서 팀 프로젝트 해 보기</span></label>
+</div></section>
+<section id="hobbies"><p class="label">03 / AFTER CLASS</p><h2>개발 밖에서의 나</h2><div class="grid">
+<article class="card"><h3>⚾ 야구</h3><p>주말에 야구를 즐깁니다. 팀워크를 느끼는 것도, 타격 기록을 보며 선수들의 특징을 비교하는 것도 좋아합니다.</p></article>
+<article class="card"><h3>♟️ 체스</h3><p>온라인으로 체스를 즐깁니다. 상대가 다음에 어떤 수를 둘지 생각하는 과정이 재미있습니다.</p></article>
+<article class="card"><h3>🎮 게임</h3><p>여러 장르의 게임을 즐기고, 메뉴나 튜토리얼이 어떻게 설계됐는지 눈여겨봅니다. 언젠가 작은 게임을 만들어 보고 싶습니다.</p></article>
+</div></section>
+</main>
+<footer class="wrap"><a href="https://github.com/kkumsalang">GitHub 프로필</a> · HTML, CSS, JavaScript로 만든 개인 홈페이지</footer>
+<script>
+const goals = Array.from(document.querySelectorAll('.goal input'));
+const bar = document.getElementById('progressBar');
+const text = document.getElementById('progressText');
+const key = 'kkumsalang-study-goals';
+// 저장된 체크 상태 불러오기
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || '[]');
+  if (Array.isArray(saved)) goals.forEach(goal => { goal.checked = saved.includes(goal.value); });
+} catch { /* 저장소를 사용할 수 없으면 기본 상태 유지 */ }
 
-  <main class="wrap" id="home">
-    <section class="hero" aria-labelledby="intro-title">
-      <div>
-        <p class="label">컴퓨터공학과 · 1학년</p>
-        <h1 id="intro-title">배운 것을<br>직접 만들어 봅니다.</h1>
-        <p class="intro">
-          안녕하세요, kkumsalang입니다. C와 파이썬으로 프로그래밍 기초를
-          공부하고 있습니다. 요즘은 웹페이지를 직접 만들면서 웹 개발을 익히고,
-          AI와 모바일 앱 개발에도 관심을 넓혀 가고 있습니다.
-        </p>
-        <a class="cta" href="#roadmap">1학년 학습 계획 보기 ↓</a>
-      </div>
-
-      <aside class="hero-note" aria-labelledby="note-title">
-        <p class="label">DEVELOPER'S NOTE</p>
-        <h2 id="note-title">나의 공부 방식</h2>
-        <ul>
-          <li>배운 개념을 작은 프로그램으로 만들어 보기</li>
-          <li>오류가 나면 입력값을 바꿔 가며 원인 찾기</li>
-          <li>완성한 코드가 어떻게 동작하는지 설명해 보기</li>
-        </ul>
-      </aside>
-    </section>
-
-    <section id="interests">
-      <p class="label">01 / INTERESTS</p>
-      <h2>관심 분야</h2>
-      <p class="section-intro">지금 공부하는 것과 앞으로 도전하고 싶은 분야입니다.</p>
-
-      <div class="grid">
-        <article class="card">
-          <h3>웹 개발</h3>
-          <p>HTML로 구조를 잡고 CSS로 꾸민 뒤, JavaScript로 사용자 동작에 반응하는 페이지를 만들고 있습니다.</p>
-          <p class="tags">HTML · CSS · JavaScript</p>
-        </article>
-
-        <article class="card">
-          <h3>AI와 데이터</h3>
-          <p>파이썬 기초부터 차근차근 공부하고 있습니다. 앞으로는 야구 기록처럼 익숙한 데이터로 분석도 해 보고 싶습니다.</p>
-          <p class="tags">Python · 데이터 분석 · 머신러닝</p>
-        </article>
-
-        <article class="card">
-          <h3>모바일 앱 개발</h3>
-          <p>아이디어를 실제로 쓸 수 있는 앱으로 만들어 보고 싶습니다. React Native와 Flutter에 관심이 있습니다.</p>
-          <p class="tags">React Native · Flutter</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="roadmap">
-      <p class="label">02 / ROADMAP</p>
-      <h2>1학년 학습 계획</h2>
-      <p class="section-intro">목표에 체크하면 진행률이 바뀝니다. 체크 상태는 이 브라우저에 저장됩니다.</p>
-
-      <div class="plan">
-        <div class="plan-head">
-          <span id="progressText" aria-live="polite">0 / 5 완료 (0%)</span>
-          <button type="button" id="reset">체크 초기화</button>
-        </div>
-        <progress id="progressBar" value="0" max="5" aria-label="학습 목표 진행률"></progress>
-
-        <label class="goal"><input type="checkbox" value="web"><span>HTML·CSS·JavaScript로 반응형 웹사이트 5개 만들기</span></label>
-        <label class="goal"><input type="checkbox" value="react"><span>React를 배우고 작은 프로젝트 3개 완성하기</span></label>
-        <label class="goal"><input type="checkbox" value="portfolio"><span>프로젝트 5개 이상을 GitHub 포트폴리오에 정리하기</span></label>
-        <label class="goal"><input type="checkbox" value="algorithm"><span>알고리즘과 자료구조 문제 50개 풀기</span></label>
-        <label class="goal"><input type="checkbox" value="team"><span>개발 커뮤니티나 동아리에서 팀 프로젝트 해 보기</span></label>
-      </div>
-    </section>
-
-    <section id="hobbies">
-      <p class="label">03 / AFTER CLASS</p>
-      <h2>개발 밖에서의 나</h2>
-
-      <div class="grid">
-        <article class="card">
-          <h3>⚾ 야구</h3>
-          <p>주말에 야구를 즐깁니다. 경기에서 팀워크를 느끼는 것도, 타격 기록을 보며 선수들의 특징을 비교하는 것도 좋아합니다.</p>
-        </article>
-        <article class="card">
-          <h3>♟️ 체스</h3>
-          <p>온라인으로 체스를 즐깁니다. 당장 좋은 수뿐 아니라 상대가 다음에 어떤 수를 둘지 생각하는 과정이 재밌습니다.</p>
-        </article>
-        <article class="card">
-          <h3>🎮 게임</h3>
-          <p>여러 장르의 게임을 즐기고, 튜토리얼이나 메뉴가 어떻게 설계됐는지도 눈여겨봅니다. 언젠가 작은 게임을 만들어 보고 싶습니다.</p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap">
-    <a href="https://github.com/kkumsalang">GitHub 프로필</a>
-    · HTML, CSS, JavaScript로 만든 개인 홈페이지
-  </footer>
-
-  <script>
-    const goals = [...document.querySelectorAll(".goal input")];
-    const progressBar = document.getElementById("progressBar");
-    const progressText = document.getElementById("progressText");
-    const resetButton = document.getElementById("reset");
-    const storageKey = "kkumsalang-study-goals";
-
-    // 새로고침하면 브라우저에 저장된 목표를 불러옵니다.
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      if (Array.isArray(saved)) {
-        goals.forEach(goal => {
-          goal.checked = saved.includes(goal.value);
-        });
-      }
-    } catch {
-      // 브라우저가 저장을 막아도 체크와 진행률 기능은 동작합니다.
-    }
-
-    // 체크된 목표의 개수를 세고 화면에 표시합니다.
-    function updateProgress() {
-      const completed = goals.filter(goal => goal.checked).length;
-      const percent = Math.round(completed / goals.length * 100);
-      progressBar.max = goals.length;
-      progressBar.value = completed;
-      progressText.textContent =
-        `${completed} / ${goals.length} 완료 (${percent}%)`;
-    }
-
-    function saveProgress() {
-      updateProgress();
-      const checkedGoals = goals.filter(goal => goal.checked).map(goal => goal.value);
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(checkedGoals));
-      } catch {
-        // 저장이 불가능한 경우에는 현재 화면에만 반영됩니다.
-      }
-    }
-
-    goals.forEach(goal => goal.addEventListener("change", saveProgress));
-
-    resetButton.addEventListener("click", () => {
-      goals.forEach(goal => { goal.checked = false; });
-      saveProgress();
-    });
-
-    updateProgress();
-  </script>
+// 체크된 목표를 세고 진행률에 반영하기
+function updateProgress() {
+  const checked = goals.filter(goal => goal.checked);
+  bar.value = checked.length;
+  text.textContent = `${checked.length} / ${goals.length} 완료 (${Math.round(checked.length / goals.length * 100)}%)`;
+  return checked;
+}
+function saveProgress() {
+  const checked = updateProgress();
+  try { localStorage.setItem(key, JSON.stringify(checked.map(goal => goal.value))); }
+  catch { /* 저장이 막혀도 화면의 진행률은 바뀜 */ }
+}
+goals.forEach(goal => goal.addEventListener('change', saveProgress));
+document.getElementById('reset').addEventListener('click', () => {
+  goals.forEach(goal => { goal.checked = false; });
+  saveProgress();
+});
+updateProgress();
+</script>
 </body>
 </html>
