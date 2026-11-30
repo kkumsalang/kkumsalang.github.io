@@ -1,71 +1,360 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kkumsalang | 1학년 개발 노트</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개인 홈페이지</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+        }
+
+        .skill-tag {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--line:#34415d;--text:#f1f4fc;--muted:#b6c2db;--accent:#99baff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 84% 0,#223259 0,transparent 37rem),var(--bg);color:var(--text);font:16px/1.65 system-ui,'Malgun Gothic',sans-serif}a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{width:min(1060px,calc(100% - 36px));margin:auto}nav,nav div,.plan-head{display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap}nav{padding:20px 0;border-bottom:1px solid var(--line)}nav a{text-decoration:none;font-weight:700}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center;padding-top:66px}.label{font:700 .82rem/1.5 monospace;letter-spacing:.13em;color:var(--accent)}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(2.2rem,6.4vw,4.5rem);line-height:1.13;letter-spacing:-.055em;margin:14px 0 20px}h2{font-size:clamp(1.55rem,4vw,2.2rem);letter-spacing:-.04em}p:not(.label){color:var(--muted)}.cta{display:inline-block;margin-top:12px;background:var(--accent);color:#0b1020;border-radius:9px;padding:10px 17px;font-weight:800;text-decoration:none}main section{margin-bottom:58px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card,.plan{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.card p:last-child{margin-bottom:0}.hero .card{border-top:3px solid var(--accent)}.hero ul{padding-left:20px;margin:0;color:var(--muted)}.tag,#progressText{color:var(--accent);font-weight:700}.tag{font-size:.85rem}.goal{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}.goal input{margin-top:6px;accent-color:var(--accent)}.goal input:checked+span{text-decoration:line-through;color:var(--muted)}progress{width:100%;height:14px;display:block;margin:14px 0 18px;accent-color:var(--accent)}button{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}footer{padding:22px 0 32px;border-top:1px solid var(--line);color:var(--muted)}@media(max-width:720px){.hero,.grid{grid-template-columns:1fr}.hero{padding-top:42px;gap:24px}main section{margin-bottom:40px}}
+/* 원본 레이아웃과 기능은 그대로 두고 색상만 조정 */
+html .from-blue-100 {--tw-gradient-from:#c4d5eb var(--tw-gradient-from-position);}
+html .from-blue-50 {--tw-gradient-from:#c4d5eb var(--tw-gradient-from-position);}
+html .from-cyan-50 {--tw-gradient-from:#c1dbe3 var(--tw-gradient-from-position);}
+html .from-green-100 {--tw-gradient-from:#cadfd3 var(--tw-gradient-from-position);}
+html .from-indigo-50 {--tw-gradient-from:#ccd4ec var(--tw-gradient-from-position);}
+html .from-orange-50 {--tw-gradient-from:#e4d4c6 var(--tw-gradient-from-position);}
+html .from-pink-100 {--tw-gradient-from:#e2cdd9 var(--tw-gradient-from-position);}
+html .from-pink-50 {--tw-gradient-from:#e2cdd9 var(--tw-gradient-from-position);}
+html .from-purple-100 {--tw-gradient-from:#d8cfe7 var(--tw-gradient-from-position);}
+html .from-purple-50 {--tw-gradient-from:#d8cfe7 var(--tw-gradient-from-position);}
+html .from-red-50 {--tw-gradient-from:#e5cdd1 var(--tw-gradient-from-position);}
+html .from-yellow-100 {--tw-gradient-from:#e4ddc5 var(--tw-gradient-from-position);}
+html .to-blue-100 {--tw-gradient-to:#c4d5eb var(--tw-gradient-to-position);}
+html .to-blue-50 {--tw-gradient-to:#c4d5eb var(--tw-gradient-to-position);}
+html .to-cyan-100 {--tw-gradient-to:#c1dbe3 var(--tw-gradient-to-position);}
+html .to-cyan-50 {--tw-gradient-to:#c1dbe3 var(--tw-gradient-to-position);}
+html .to-green-50 {--tw-gradient-to:#cadfd3 var(--tw-gradient-to-position);}
+html .to-indigo-100 {--tw-gradient-to:#ccd4ec var(--tw-gradient-to-position);}
+html .to-orange-100 {--tw-gradient-to:#e4d4c6 var(--tw-gradient-to-position);}
+html .to-pink-100 {--tw-gradient-to:#e2cdd9 var(--tw-gradient-to-position);}
+html .to-pink-50 {--tw-gradient-to:#e2cdd9 var(--tw-gradient-to-position);}
+html .to-purple-100 {--tw-gradient-to:#d8cfe7 var(--tw-gradient-to-position);}
+html .to-purple-50 {--tw-gradient-to:#d8cfe7 var(--tw-gradient-to-position);}
+html .to-red-100 {--tw-gradient-to:#e5cdd1 var(--tw-gradient-to-position);}
+html .to-yellow-50 {--tw-gradient-to:#e4ddc5 var(--tw-gradient-to-position);}
+html .via-white {--tw-gradient-stops:var(--tw-gradient-from),#dce4ef var(--tw-gradient-via-position),var(--tw-gradient-to);}
+html .bg-white {background-color:#e3eaf4;}
+html .bg-white\/50 {background-color:rgb(227 234 244 / 65%);}
+html .bg-white\/70 {background-color:rgb(227 234 244 / 78%);}
+html .bg-white\/80 {background-color:rgb(227 234 244 / 88%);}
+html .bg-blue-50 {background-color:#d8e4f3;}
+html .text-blue-500 {color:#214f91;}
+html .text-blue-600 {color:#1e4b89;}
 </style>
 </head>
-<body>
-<header class="wrap"><nav aria-label="페이지 메뉴"><a href="#home">kkumsalang.dev</a><div><a href="#interests">관심 분야</a><a href="#roadmap">학습 계획</a><a href="#hobbies">취미</a></div></nav></header>
-<main class="wrap" id="home">
-<section class="hero">
-<div><p class="label">컴퓨터공학과 · 1학년</p><h1>배운 것을<br>직접 만들어 봅니다.</h1><p>안녕하세요, kkumsalang입니다. C와 파이썬으로 프로그래밍 기초를 공부하고 있습니다. 요즘은 직접 웹페이지를 만들면서 웹 개발을 익히고, AI와 모바일 앱 개발에도 관심을 넓혀 가고 있습니다.</p><a class="cta" href="#roadmap">1학년 학습 계획 보기 ↓</a></div>
-<aside class="card"><p class="label">DEVELOPER'S NOTE</p><h2>나의 공부 방식</h2><ul><li>배운 개념을 작은 프로그램으로 만들어 보기</li><li>오류가 나면 입력값을 바꿔 가며 원인 찾기</li><li>완성한 코드가 어떻게 동작하는지 설명해 보기</li></ul></aside>
-</section>
-<section id="interests"><p class="label">01 / INTERESTS</p><h2>관심 분야</h2><p>지금 공부하는 것과 앞으로 도전하고 싶은 분야입니다.</p><div class="grid">
-<article class="card"><h3>웹 개발</h3><p>HTML로 구조를 잡고 CSS로 꾸민 뒤, JavaScript로 사용자 동작에 반응하는 페이지를 만들고 있습니다.</p><span class="tag">HTML · CSS · JavaScript</span></article>
-<article class="card"><h3>AI와 데이터</h3><p>파이썬 기초를 공부하고 있습니다. 앞으로는 야구 기록처럼 익숙한 데이터도 분석해 보고 싶습니다.</p><span class="tag">Python · 데이터 분석 · 머신러닝</span></article>
-<article class="card"><h3>모바일 앱 개발</h3><p>아이디어를 실제로 쓸 수 있는 앱으로 만들어 보고 싶습니다. React Native와 Flutter에 관심이 있습니다.</p><span class="tag">React Native · Flutter</span></article>
-</div></section>
-<section id="roadmap"><p class="label">02 / ROADMAP</p><h2>1학년 학습 계획</h2><p>목표에 체크하면 진행률이 바뀝니다. 체크 상태는 이 브라우저에 저장됩니다.</p><div class="plan">
-<div class="plan-head"><span id="progressText" aria-live="polite">0 / 5 완료 (0%)</span><button id="reset" type="button">체크 초기화</button></div>
-<progress id="progressBar" max="5" value="0" aria-label="학습 목표 진행률"></progress>
-<label class="goal"><input type="checkbox" value="web"><span>HTML·CSS·JavaScript로 반응형 웹사이트 5개 만들기</span></label>
-<label class="goal"><input type="checkbox" value="react"><span>React를 배우고 작은 프로젝트 3개 완성하기</span></label>
-<label class="goal"><input type="checkbox" value="portfolio"><span>프로젝트 5개 이상을 GitHub 포트폴리오에 정리하기</span></label>
-<label class="goal"><input type="checkbox" value="algorithm"><span>알고리즘과 자료구조 문제 50개 풀기</span></label>
-<label class="goal"><input type="checkbox" value="team"><span>개발 커뮤니티나 동아리에서 팀 프로젝트 해 보기</span></label>
-</div></section>
-<section id="hobbies"><p class="label">03 / AFTER CLASS</p><h2>개발 밖에서의 나</h2><div class="grid">
-<article class="card"><h3>⚾ 야구</h3><p>주말에 야구를 즐깁니다. 팀워크를 느끼는 것도, 타격 기록을 보며 선수들의 특징을 비교하는 것도 좋아합니다.</p></article>
-<article class="card"><h3>♟️ 체스</h3><p>온라인으로 체스를 즐깁니다. 상대가 다음에 어떤 수를 둘지 생각하는 과정이 재미있습니다.</p></article>
-<article class="card"><h3>🎮 게임</h3><p>여러 장르의 게임을 즐기고, 메뉴나 튜토리얼이 어떻게 설계됐는지 눈여겨봅니다. 언젠가 작은 게임을 만들어 보고 싶습니다.</p></article>
-</div></section>
-</main>
-<footer class="wrap"><a href="https://github.com/kkumsalang">GitHub 프로필</a> · HTML, CSS, JavaScript로 만든 개인 홈페이지</footer>
-<script>
-const goals = Array.from(document.querySelectorAll('.goal input'));
-const bar = document.getElementById('progressBar');
-const text = document.getElementById('progressText');
-const key = 'kkumsalang-study-goals';
-// 저장된 체크 상태 불러오기
-try {
-  const saved = JSON.parse(localStorage.getItem(key) || '[]');
-  if (Array.isArray(saved)) goals.forEach(goal => { goal.checked = saved.includes(goal.value); });
-} catch { /* 저장소를 사용할 수 없으면 기본 상태 유지 */ }
+<body class="bg-gradient-to-br from-blue-50 via-white to-cyan-50 text-slate-800">
+    <!-- 네비게이션 -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md border-b border-blue-200 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold gradient-text">Portfolio</div>
+            <div class="flex gap-8">
+                <a href="#intro" class="nav-link text-sm text-slate-700 hover:text-blue-600">소개</a>
+                <a href="#skills" class="nav-link text-sm text-slate-700 hover:text-blue-600">관심분야</a>
+                <a href="#goals" class="nav-link text-sm text-slate-700 hover:text-blue-600">학습계획</a>
+                <a href="#tmi" class="nav-link text-sm text-slate-700 hover:text-blue-600">TMI</a>
+            </div>
+        </div>
+    </nav>
 
-// 체크된 목표를 세고 진행률에 반영하기
-function updateProgress() {
-  const checked = goals.filter(goal => goal.checked);
-  bar.value = checked.length;
-  text.textContent = `${checked.length} / ${goals.length} 완료 (${Math.round(checked.length / goals.length * 100)}%)`;
-  return checked;
-}
-function saveProgress() {
-  const checked = updateProgress();
-  try { localStorage.setItem(key, JSON.stringify(checked.map(goal => goal.value))); }
-  catch { /* 저장이 막혀도 화면의 진행률은 바뀜 */ }
-}
-goals.forEach(goal => goal.addEventListener('change', saveProgress));
-document.getElementById('reset').addEventListener('click', () => {
-  goals.forEach(goal => { goal.checked = false; });
-  saveProgress();
-});
-updateProgress();
-</script>
+    <!-- 자기소개 섹션 -->
+    <section id="intro" class="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="text-center max-w-2xl">
+            <div class="mb-8">
+                <div class="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-br from-blue-400 to-cyan-400 p-1">
+                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-5xl">
+                        💻
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="text-6xl font-bold mb-4">
+                <span class="gradient-text">당신의 이름</span>
+            </h1>
+
+            <p class="text-xl text-blue-600 font-semibold mb-2">컴퓨터공학과 / 1학년</p>
+
+            <p class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 mb-8">
+                "코드로 세상을 만드는 개발자"
+            </p>
+
+            <p class="text-slate-600 text-lg leading-relaxed mb-12">
+                새로운 기술을 배우고, 문제를 해결하는 것을 즐기는 개발자입니다.<br>
+                웹개발과 AI에 관심을 가지고 열심히 배우고 있습니다.
+            </p>
+
+            <div class="flex gap-4 justify-center">
+                <button class="px-8 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-300/50 transition-all duration-300 transform hover:scale-105">
+                    프로젝트 보기
+                </button>
+                <button class="px-8 py-3 border-2 border-blue-400 text-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300">
+                    연락하기
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 관심분야 섹션 -->
+    <section id="skills" class="py-20 px-6 bg-white/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold mb-4 gradient-text">관심분야</h2>
+            <p class="text-slate-600 mb-12 text-lg">현재 공부하고 있거나 관심있는 기술들입니다</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 웹개발 -->
+                <div class="card-hover bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-xl p-8">
+                    <div class="text-4xl mb-4">🌐</div>
+                    <h3 class="text-2xl font-bold mb-3 text-slate-800">웹개발</h3>
+                    <p class="text-slate-600 mb-4">HTML, CSS, JavaScript를 기반으로 한 프론트엔드 개발과 React, Vue 같은 모던 프레임워크를 배우고 있습니다.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1 bg-blue-200 text-blue-700 rounded-full text-sm font-medium">HTML/CSS</span>
+                        <span class="skill-tag px-3 py-1 bg-yellow-200 text-yellow-700 rounded-full text-sm font-medium">JavaScript</span>
+                        <span class="skill-tag px-3 py-1 bg-cyan-200 text-cyan-700 rounded-full text-sm font-medium">React</span>
+                    </div>
+                </div>
+
+                <!-- AI/머신러닝 -->
+                <div class="card-hover bg-gradient-to-br from-pink-50 to-pink-100 border border-pink-200 rounded-xl p-8">
+                    <div class="text-4xl mb-4">🤖</div>
+                    <h3 class="text-2xl font-bold mb-3 text-slate-800">AI/머신러닝</h3>
+                    <p class="text-slate-600 mb-4">인공지능과 머신러닝의 기초를 배우고, 실제 프로젝트에 적용해보고 싶습니다.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1 bg-green-200 text-green-700 rounded-full text-sm font-medium">Python</span>
+                        <span class="skill-tag px-3 py-1 bg-orange-200 text-orange-700 rounded-full text-sm font-medium">TensorFlow</span>
+                        <span class="skill-tag px-3 py-1 bg-red-200 text-red-700 rounded-full text-sm font-medium">Data Analysis</span>
+                    </div>
+                </div>
+
+                <!-- 앱개발 -->
+                <div class="card-hover bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 rounded-xl p-8">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-2xl font-bold mb-3 text-slate-800">앱개발</h3>
+                    <p class="text-slate-600 mb-4">모바일 앱 개발에 관심이 있어 React Native나 Flutter 같은 크로스플랫폼 도구를 배우고 싶습니다.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1 bg-purple-200 text-purple-700 rounded-full text-sm font-medium">React Native</span>
+                        <span class="skill-tag px-3 py-1 bg-blue-200 text-blue-700 rounded-full text-sm font-medium">Flutter</span>
+                        <span class="skill-tag px-3 py-1 bg-green-200 text-green-700 rounded-full text-sm font-medium">Firebase</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 학습계획 섹션 -->
+    <section id="goals" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl font-bold mb-4 gradient-text">1학년 학습계획</h2>
+            <p class="text-slate-600 mb-12 text-lg">올해 달성하고 싶은 목표들입니다</p>
+
+            <div class="space-y-4">
+                <!-- 목표 1 -->
+                <div class="card-hover bg-gradient-to-r from-blue-100 to-blue-50 border border-blue-300 rounded-lg p-6 flex items-start gap-4">
+                    <div class="text-3xl min-w-fit">✅</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2 text-slate-800">기초 웹개발 마스터</h3>
+                        <p class="text-slate-600">HTML, CSS, JavaScript의 핵심 개념을 완벽히 이해하고, 반응형 웹사이트 5개 이상 제작</p>
+                        <div class="mt-3 w-full bg-blue-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-blue-400 to-blue-500 h-2 rounded-full" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 목표 2 -->
+                <div class="card-hover bg-gradient-to-r from-purple-100 to-purple-50 border border-purple-300 rounded-lg p-6 flex items-start gap-4">
+                    <div class="text-3xl min-w-fit">🎯</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2 text-slate-800">React 프레임워크 학습</h3>
+                        <p class="text-slate-600">React의 기초부터 고급 개념까지 학습하고, 실제 프로젝트 3개 완성</p>
+                        <div class="mt-3 w-full bg-purple-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-purple-400 to-purple-500 h-2 rounded-full" style="width: 40%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 목표 3 -->
+                <div class="card-hover bg-gradient-to-r from-pink-100 to-pink-50 border border-pink-300 rounded-lg p-6 flex items-start gap-4">
+                    <div class="text-3xl min-w-fit">💡</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2 text-slate-800">개인 포트폴리오 구축</h3>
+                        <p class="text-slate-600">최소 5개 이상의 완성된 프로젝트를 포트폴리오에 올리고, GitHub에 정리</p>
+                        <div class="mt-3 w-full bg-pink-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-pink-400 to-pink-500 h-2 rounded-full" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 목표 4 -->
+                <div class="card-hover bg-gradient-to-r from-green-100 to-green-50 border border-green-300 rounded-lg p-6 flex items-start gap-4">
+                    <div class="text-3xl min-w-fit">📚</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2 text-slate-800">알고리즘 & 자료구조</h3>
+                        <p class="text-slate-600">코딩테스트를 대비하여 주요 알고리즘 문제 50개 이상 풀기</p>
+                        <div class="mt-3 w-full bg-green-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-green-400 to-green-500 h-2 rounded-full" style="width: 45%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 목표 5 -->
+                <div class="card-hover bg-gradient-to-r from-yellow-100 to-yellow-50 border border-yellow-300 rounded-lg p-6 flex items-start gap-4">
+                    <div class="text-3xl min-w-fit">🚀</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2 text-slate-800">커뮤니티 & 네트워킹</h3>
+                        <p class="text-slate-600">개발자 커뮤니티에 참여하고, 개발 동아리에서 팀 프로젝트 진행</p>
+                        <div class="mt-3 w-full bg-yellow-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-yellow-400 to-yellow-500 h-2 rounded-full" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TMI 섹션 -->
+    <section id="tmi" class="py-20 px-6 bg-white/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold mb-4 gradient-text">TMI</h2>
+            <p class="text-slate-600 mb-12 text-lg">개발 외에 제 특징과 취미들입니다</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 취미 1 -->
+                <div class="card-hover bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200 rounded-xl p-8">
+                    <div class="text-5xl mb-4">⚾</div>
+                    <h3 class="text-2xl font-bold mb-3 text-slate-800">야구</h3>
+                    <p class="text-slate-600">주말에 야구를 즐기고 있으며, 전략적 사고와 팀워크의 중요성을 배우고 있습니다. 지역 야구 동아리에서 활동 중입니다.</p>
+                </div>
+
+                <!-- 취미 2 -->
+                <div class="card-hover bg-gradient-to-br from-red-50 to-red-100 border border-red-200 rounded-xl p-8">
+                    <div class="text-5xl mb-4">♟️</div>
+                    <h3 class="text-2xl font-bold mb-3 text-slate-800">체스</h3>
+                    <p class="text-slate-600">체스는 제가 좋아하는 게임입니다. 논리적 사고를 키우는 데 도움이 되고, 온라인 플랫폼에서 자주 참여합니다.</p>
+                </div>
+
+                <!-- 취미 3 -->
+                <div class="card-hover bg-gradient-to-br from-cyan-50 to-cyan-100 border border-cyan-200 rounded-xl p-8">
+                    <div class="text-5xl mb-4">🎮</div>
+                    <h3 class="text-2xl font-bold mb-3 text-slate-800">게이밍</h3>
+                    <p class="text-slate-600">여러 장르의 게임을 즐기며, 게임의 UX/UI 디자인과 개발에도 관심이 있습니다. 향후 게임 개발에도 도전해보고 싶습니다.</p>
+                </div>
+
+                <!-- 특징 -->
+                <div class="card-hover bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-200 rounded-xl p-8">
+                    <div class="text-5xl mb-4">🎯</div>
+                    <h3 class="text-2xl font-bold mb-3 text-slate-800">성격의 특징</h3>
+                    <p class="text-slate-600">꾸준함과 집중력이 강점이며, 새로운 것을 배우는 것을 좋아합니다. 문제 해결을 통해 성장하는 것에 보람을 느낍니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="border-t border-blue-200 bg-white/70 py-12 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-slate-600 mb-4">© 2026 당신의 이름. All rights reserved.</p>
+            <div class="flex gap-6 justify-center">
+                <a href="#" class="text-blue-500 hover:text-blue-700 transition font-semibold">GitHub</a>
+                <a href="#" class="text-blue-500 hover:text-blue-700 transition font-semibold">Email</a>
+                <a href="#" class="text-blue-500 hover:text-blue-700 transition font-semibold">LinkedIn</a>
+                <a href="#" class="text-blue-500 hover:text-blue-700 transition font-semibold">Blog</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 스크롤 애니메이션
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover, .skill-tag').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // 버튼 클릭 이벤트
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+    </script>
 </body>
 </html>
