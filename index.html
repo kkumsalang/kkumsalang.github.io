@@ -1,323 +1,135 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>개인 홈페이지</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kkumsalang | 1학년 포트폴리오</title>
+  <style>
+    /* CSS: 색상, 여백, 카드 배치 */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e0e7f0; color: #1d2b40; font: 16px/1.65 'Malgun Gothic', sans-serif; }
+    .wrap { width: 92%; max-width: 1040px; margin: 0 auto; }
+    header { background: #253851; color: #fff; padding: 16px 0; }
+    nav a { display: inline-block; margin: 4px 14px 4px 0; color: #edf3ff; text-decoration: none; }
+    nav a:hover, nav a:focus { text-decoration: underline; }
+    #intro { padding: 65px 0; background: linear-gradient(135deg, #c1d1e7, #dce7ec); }
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { font-size: 46px; margin: 10px 0 18px; }
+    .label { color: #304f76; font-weight: bold; }
+    .lead { max-width: 600px; }
+    .cta, button { display: inline-block; background: #304e75; color: #fff; padding: 8px 14px; border: 0; border-radius: 6px; text-decoration: none; font: inherit; cursor: pointer; }
+    .cta:hover, button:hover { background: #213856; }
+    .area { margin: 40px auto; }
+    .cards { overflow: hidden; }
+    .card { float: left; width: 32%; margin-right: 2%; margin-bottom: 12px; padding: 16px; background: #eff3f8; border: 1px solid #b6c5d7; border-radius: 12px; }
+    .card:last-child { margin-right: 0; }
+    .card h3 { margin-top: 0; }
+    #goals ol { background: #eff3f8; padding: 16px 36px; border-left: 4px solid #50729d; }
+    #goals li { margin: 6px 0; }
+    footer { background: #253851; color: #fff; padding: 18px 0; }
+    footer a { color: #e3efff; }
 
-        * {
-            font-family: 'Noto Sans KR', sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .card-hover {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .card-hover:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
-        }
-
-        .skill-tag {
-            animation: fadeInUp 0.5s ease forwards;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .nav-link {
-            position: relative;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-    </style>
+    /* 화면이 좁으면 가로로 놓인 카드를 세로로 쌓습니다. */
+    @media (max-width: 720px) {
+      h1 { font-size: 33px; }
+      #intro { padding: 44px 0; }
+      .card { float: none; width: 100%; margin-right: 0; }
+    }
+  </style>
 </head>
-<body class="bg-gradient-to-br from-[#c4d5eb] via-[#dce4ef] to-[#c1dbe3] text-slate-800">
-    <!-- 네비게이션 -->
-    <nav class="fixed top-0 left-0 right-0 bg-[#e3eaf4]/[0.88] backdrop-blur-md border-b border-blue-200 z-50 shadow-sm">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-2xl font-bold gradient-text">Portfolio</div>
-            <div class="flex gap-8">
-                <a href="#intro" class="nav-link text-sm text-slate-700 hover:text-[#1e4b89]">소개</a>
-                <a href="#skills" class="nav-link text-sm text-slate-700 hover:text-[#1e4b89]">관심분야</a>
-                <a href="#goals" class="nav-link text-sm text-slate-700 hover:text-[#1e4b89]">학습계획</a>
-                <a href="#tmi" class="nav-link text-sm text-slate-700 hover:text-[#1e4b89]">TMI</a>
-            </div>
-        </div>
+<body>
+  <!-- HTML: 메뉴와 네 개의 소개 섹션 -->
+  <header>
+    <nav class="wrap" aria-label="페이지 메뉴">
+      <a href="#intro">소개</a>
+      <a href="#skills">관심 분야</a>
+      <a href="#goals">학습 계획</a>
+      <a href="#tmi">TMI</a>
     </nav>
-
-    <!-- 자기소개 섹션 -->
-    <section id="intro" class="min-h-screen flex items-center justify-center px-6 pt-20">
-        <div class="text-center max-w-2xl">
-            <div class="mb-8">
-                <div class="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-br from-blue-400 to-cyan-400 p-1">
-                    <div class="w-full h-full rounded-full bg-[#e3eaf4] flex items-center justify-center text-5xl">
-                        💻
-                    </div>
-                </div>
-            </div>
-
-            <h1 class="text-6xl font-bold mb-4">
-                <span class="gradient-text">당신의 이름</span>
-            </h1>
-
-            <p class="text-xl text-[#1e4b89] font-semibold mb-2">컴퓨터공학과 / 1학년</p>
-
-            <p class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 mb-8">
-                "코드로 세상을 만드는 개발자"
-            </p>
-
-            <p class="text-slate-600 text-lg leading-relaxed mb-12">
-                새로운 기술을 배우고, 문제를 해결하는 것을 즐기는 개발자입니다.<br>
-                웹개발과 AI에 관심을 가지고 열심히 배우고 있습니다.
-            </p>
-
-            <div class="flex gap-4 justify-center">
-                <button class="px-8 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-300/50 transition-all duration-300 transform hover:scale-105">
-                    프로젝트 보기
-                </button>
-                <button class="px-8 py-3 border-2 border-blue-400 text-[#1e4b89] rounded-lg font-semibold hover:bg-[#d8e4f3] transition-all duration-300">
-                    연락하기
-                </button>
-            </div>
-        </div>
+  </header>
+  <main>
+    <section id="intro">
+      <div class="wrap">
+        <p class="label">KKUMSALANG / 컴퓨터공학과 1학년</p>
+        <h1>배운 것을 직접 만들어 봅니다.</h1>
+        <p class="lead">안녕하세요, kkumsalang입니다. C와 파이썬으로 프로그래밍 기초를 공부하고, HTML·CSS·JavaScript로 직접 웹페이지를 만들고 있습니다. 앞으로는 AI와 앱 개발에도 도전해 보고 싶습니다.</p>
+        <a class="cta" href="#skills">관심 분야 보기</a>
+      </div>
     </section>
 
-    <!-- 관심분야 섹션 -->
-    <section id="skills" class="py-20 px-6 bg-[#e3eaf4]/[0.65]">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-5xl font-bold mb-4 gradient-text">관심분야</h2>
-            <p class="text-slate-600 mb-12 text-lg">현재 공부하고 있거나 관심있는 기술들입니다</p>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- 웹개발 -->
-                <div class="card-hover bg-gradient-to-br from-[#c4d5eb] to-[#c4d5eb] border border-blue-200 rounded-xl p-8">
-                    <div class="text-4xl mb-4">🌐</div>
-                    <h3 class="text-2xl font-bold mb-3 text-slate-800">웹개발</h3>
-                    <p class="text-slate-600 mb-4">HTML, CSS, JavaScript를 기반으로 한 프론트엔드 개발과 React, Vue 같은 모던 프레임워크를 배우고 있습니다.</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-3 py-1 bg-blue-200 text-blue-700 rounded-full text-sm font-medium">HTML/CSS</span>
-                        <span class="skill-tag px-3 py-1 bg-yellow-200 text-yellow-700 rounded-full text-sm font-medium">JavaScript</span>
-                        <span class="skill-tag px-3 py-1 bg-cyan-200 text-cyan-700 rounded-full text-sm font-medium">React</span>
-                    </div>
-                </div>
-
-                <!-- AI/머신러닝 -->
-                <div class="card-hover bg-gradient-to-br from-[#e2cdd9] to-[#e2cdd9] border border-pink-200 rounded-xl p-8">
-                    <div class="text-4xl mb-4">🤖</div>
-                    <h3 class="text-2xl font-bold mb-3 text-slate-800">AI/머신러닝</h3>
-                    <p class="text-slate-600 mb-4">인공지능과 머신러닝의 기초를 배우고, 실제 프로젝트에 적용해보고 싶습니다.</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-3 py-1 bg-green-200 text-green-700 rounded-full text-sm font-medium">Python</span>
-                        <span class="skill-tag px-3 py-1 bg-orange-200 text-orange-700 rounded-full text-sm font-medium">TensorFlow</span>
-                        <span class="skill-tag px-3 py-1 bg-red-200 text-red-700 rounded-full text-sm font-medium">Data Analysis</span>
-                    </div>
-                </div>
-
-                <!-- 앱개발 -->
-                <div class="card-hover bg-gradient-to-br from-[#d8cfe7] to-[#d8cfe7] border border-purple-200 rounded-xl p-8">
-                    <div class="text-4xl mb-4">📱</div>
-                    <h3 class="text-2xl font-bold mb-3 text-slate-800">앱개발</h3>
-                    <p class="text-slate-600 mb-4">모바일 앱 개발에 관심이 있어 React Native나 Flutter 같은 크로스플랫폼 도구를 배우고 싶습니다.</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-3 py-1 bg-purple-200 text-purple-700 rounded-full text-sm font-medium">React Native</span>
-                        <span class="skill-tag px-3 py-1 bg-blue-200 text-blue-700 rounded-full text-sm font-medium">Flutter</span>
-                        <span class="skill-tag px-3 py-1 bg-green-200 text-green-700 rounded-full text-sm font-medium">Firebase</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="wrap area" id="skills">
+      <p class="label">01 / INTERESTS</p>
+      <h2>관심 분야</h2>
+      <p>버튼을 누르면 각 분야에서 해 보고 싶은 일이 펼쳐집니다.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>웹 개발</h3>
+          <p>HTML과 CSS로 화면을 만들고 JavaScript로 동작을 구현합니다.</p>
+          <button class="detail-button" type="button" aria-controls="detail-web" aria-expanded="true">설명 접기</button>
+          <p class="detail" id="detail-web">휴대폰과 PC에서 모두 보기 편한 개인 포트폴리오를 만들고 싶습니다.</p>
+        </article>
+        <article class="card">
+          <h3>AI와 데이터</h3>
+          <p>파이썬을 배우면서 데이터 분석과 머신러닝에 관심을 갖게 됐습니다.</p>
+          <button class="detail-button" type="button" aria-controls="detail-ai" aria-expanded="true">설명 접기</button>
+          <p class="detail" id="detail-ai">좋아하는 야구의 타격 기록을 정리하고 선수들의 OPS를 비교해 보고 싶습니다.</p>
+        </article>
+        <article class="card">
+          <h3>모바일 앱 개발</h3>
+          <p>React Native와 Flutter 같은 앱 개발 도구에 관심이 있습니다.</p>
+          <button class="detail-button" type="button" aria-controls="detail-app" aria-expanded="true">설명 접기</button>
+          <p class="detail" id="detail-app">생활 속에서 자주 쓰는 기록을 편하게 남길 수 있는 작은 앱을 만들어 보고 싶습니다.</p>
+        </article>
+      </div>
     </section>
 
-    <!-- 학습계획 섹션 -->
-    <section id="goals" class="py-20 px-6">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-5xl font-bold mb-4 gradient-text">1학년 학습계획</h2>
-            <p class="text-slate-600 mb-12 text-lg">올해 달성하고 싶은 목표들입니다</p>
-
-            <div class="space-y-4">
-                <!-- 목표 1 -->
-                <div class="card-hover bg-gradient-to-r from-[#c4d5eb] to-[#c4d5eb] border border-blue-300 rounded-lg p-6 flex items-start gap-4">
-                    <div class="text-3xl min-w-fit">✅</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold mb-2 text-slate-800">기초 웹개발 마스터</h3>
-                        <p class="text-slate-600">HTML, CSS, JavaScript의 핵심 개념을 완벽히 이해하고, 반응형 웹사이트 5개 이상 제작</p>
-                        <div class="mt-3 w-full bg-blue-200 rounded-full h-2">
-                            <div class="bg-gradient-to-r from-blue-400 to-blue-500 h-2 rounded-full" style="width: 75%;"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 목표 2 -->
-                <div class="card-hover bg-gradient-to-r from-[#d8cfe7] to-[#d8cfe7] border border-purple-300 rounded-lg p-6 flex items-start gap-4">
-                    <div class="text-3xl min-w-fit">🎯</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold mb-2 text-slate-800">React 프레임워크 학습</h3>
-                        <p class="text-slate-600">React의 기초부터 고급 개념까지 학습하고, 실제 프로젝트 3개 완성</p>
-                        <div class="mt-3 w-full bg-purple-200 rounded-full h-2">
-                            <div class="bg-gradient-to-r from-purple-400 to-purple-500 h-2 rounded-full" style="width: 40%;"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 목표 3 -->
-                <div class="card-hover bg-gradient-to-r from-[#e2cdd9] to-[#e2cdd9] border border-pink-300 rounded-lg p-6 flex items-start gap-4">
-                    <div class="text-3xl min-w-fit">💡</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold mb-2 text-slate-800">개인 포트폴리오 구축</h3>
-                        <p class="text-slate-600">최소 5개 이상의 완성된 프로젝트를 포트폴리오에 올리고, GitHub에 정리</p>
-                        <div class="mt-3 w-full bg-pink-200 rounded-full h-2">
-                            <div class="bg-gradient-to-r from-pink-400 to-pink-500 h-2 rounded-full" style="width: 60%;"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 목표 4 -->
-                <div class="card-hover bg-gradient-to-r from-[#cadfd3] to-[#cadfd3] border border-green-300 rounded-lg p-6 flex items-start gap-4">
-                    <div class="text-3xl min-w-fit">📚</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold mb-2 text-slate-800">알고리즘 & 자료구조</h3>
-                        <p class="text-slate-600">코딩테스트를 대비하여 주요 알고리즘 문제 50개 이상 풀기</p>
-                        <div class="mt-3 w-full bg-green-200 rounded-full h-2">
-                            <div class="bg-gradient-to-r from-green-400 to-green-500 h-2 rounded-full" style="width: 45%;"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 목표 5 -->
-                <div class="card-hover bg-gradient-to-r from-[#e4ddc5] to-[#e4ddc5] border border-yellow-300 rounded-lg p-6 flex items-start gap-4">
-                    <div class="text-3xl min-w-fit">🚀</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold mb-2 text-slate-800">커뮤니티 & 네트워킹</h3>
-                        <p class="text-slate-600">개발자 커뮤니티에 참여하고, 개발 동아리에서 팀 프로젝트 진행</p>
-                        <div class="mt-3 w-full bg-yellow-200 rounded-full h-2">
-                            <div class="bg-gradient-to-r from-yellow-400 to-yellow-500 h-2 rounded-full" style="width: 70%;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="wrap area" id="goals">
+      <p class="label">02 / ROADMAP</p>
+      <h2>1학년 학습 계획</h2>
+      <ol>
+        <li>HTML·CSS·JavaScript를 익히고 반응형 웹사이트 5개 만들기</li>
+        <li>React를 공부하고 작은 프로젝트 3개 완성하기</li>
+        <li>완성한 프로젝트 5개 이상을 GitHub 포트폴리오에 정리하기</li>
+        <li>알고리즘과 자료구조 문제 50개 풀기</li>
+        <li>개발 커뮤니티나 동아리에서 팀 프로젝트에 참여하기</li>
+      </ol>
     </section>
 
-    <!-- TMI 섹션 -->
-    <section id="tmi" class="py-20 px-6 bg-[#e3eaf4]/[0.65]">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-5xl font-bold mb-4 gradient-text">TMI</h2>
-            <p class="text-slate-600 mb-12 text-lg">개발 외에 제 특징과 취미들입니다</p>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- 취미 1 -->
-                <div class="card-hover bg-gradient-to-br from-[#e4d4c6] to-[#e4d4c6] border border-orange-200 rounded-xl p-8">
-                    <div class="text-5xl mb-4">⚾</div>
-                    <h3 class="text-2xl font-bold mb-3 text-slate-800">야구</h3>
-                    <p class="text-slate-600">주말에 야구를 즐기고 있으며, 전략적 사고와 팀워크의 중요성을 배우고 있습니다. 지역 야구 동아리에서 활동 중입니다.</p>
-                </div>
-
-                <!-- 취미 2 -->
-                <div class="card-hover bg-gradient-to-br from-[#e5cdd1] to-[#e5cdd1] border border-red-200 rounded-xl p-8">
-                    <div class="text-5xl mb-4">♟️</div>
-                    <h3 class="text-2xl font-bold mb-3 text-slate-800">체스</h3>
-                    <p class="text-slate-600">체스는 제가 좋아하는 게임입니다. 논리적 사고를 키우는 데 도움이 되고, 온라인 플랫폼에서 자주 참여합니다.</p>
-                </div>
-
-                <!-- 취미 3 -->
-                <div class="card-hover bg-gradient-to-br from-[#c1dbe3] to-[#c1dbe3] border border-cyan-200 rounded-xl p-8">
-                    <div class="text-5xl mb-4">🎮</div>
-                    <h3 class="text-2xl font-bold mb-3 text-slate-800">게이밍</h3>
-                    <p class="text-slate-600">여러 장르의 게임을 즐기며, 게임의 UX/UI 디자인과 개발에도 관심이 있습니다. 향후 게임 개발에도 도전해보고 싶습니다.</p>
-                </div>
-
-                <!-- 특징 -->
-                <div class="card-hover bg-gradient-to-br from-[#ccd4ec] to-[#ccd4ec] border border-indigo-200 rounded-xl p-8">
-                    <div class="text-5xl mb-4">🎯</div>
-                    <h3 class="text-2xl font-bold mb-3 text-slate-800">성격의 특징</h3>
-                    <p class="text-slate-600">꾸준함과 집중력이 강점이며, 새로운 것을 배우는 것을 좋아합니다. 문제 해결을 통해 성장하는 것에 보람을 느낍니다.</p>
-                </div>
-            </div>
-        </div>
+    <section class="wrap area" id="tmi">
+      <p class="label">03 / AFTER CLASS</p>
+      <h2>개발 밖에서의 나</h2>
+      <div class="cards">
+        <article class="card"><h3>⚾ 야구</h3><p>주말에 야구를 즐기고, 경기 기록을 보면서 선수들의 타격 특징을 비교하는 것도 좋아합니다.</p></article>
+        <article class="card"><h3>♟️ 체스</h3><p>온라인으로 체스를 두며 상대가 다음에 어떤 수를 둘지 생각하는 과정이 재미있습니다.</p></article>
+        <article class="card"><h3>🎮 게임</h3><p>다양한 장르를 즐기고, 게임의 메뉴와 인터페이스가 어떻게 설계됐는지 눈여겨봅니다.</p></article>
+      </div>
     </section>
+  </main>
+  <footer><div class="wrap"><a href="https://github.com/kkumsalang">GitHub 프로필</a> · kkumsalang의 개인 웹사이트</div></footer>
 
-    <!-- 푸터 -->
-    <footer class="border-t border-blue-200 bg-[#e3eaf4]/[0.78] py-12 px-6">
-        <div class="max-w-6xl mx-auto text-center">
-            <p class="text-slate-600 mb-4">© 2026 당신의 이름. All rights reserved.</p>
-            <div class="flex gap-6 justify-center">
-                <a href="#" class="text-[#214f91] hover:text-blue-700 transition font-semibold">GitHub</a>
-                <a href="#" class="text-[#214f91] hover:text-blue-700 transition font-semibold">Email</a>
-                <a href="#" class="text-[#214f91] hover:text-blue-700 transition font-semibold">LinkedIn</a>
-                <a href="#" class="text-[#214f91] hover:text-blue-700 transition font-semibold">Blog</a>
-            </div>
-        </div>
-    </footer>
+  <script>
+    // JavaScript: 버튼과 설명을 선택하고, 클릭 이벤트를 등록합니다.
+    let buttons = document.querySelectorAll('.detail-button');
+    let details = document.querySelectorAll('.detail');
 
-    <script>
-        // 스크롤 애니메이션
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
+    function toggleDetail(button, detail) {
+      if (detail.style.display === 'none') {
+        detail.style.display = 'block';
+        button.textContent = '설명 접기';
+        button.setAttribute('aria-expanded', 'true');
+      } else {
+        detail.style.display = 'none';
+        button.textContent = '설명 펼치기';
+        button.setAttribute('aria-expanded', 'false');
+      }
+    }
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.card-hover, .skill-tag').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
-        });
-
-        // 버튼 클릭 이벤트
-        document.querySelectorAll('button').forEach(btn => {
-            btn.addEventListener('click', function() {
-                this.style.transform = 'scale(0.95)';
-                setTimeout(() => {
-                    this.style.transform = 'scale(1)';
-                }, 100);
-            });
-        });
-    </script>
+    for (let i = 0; i < buttons.length; i++) {
+      toggleDetail(buttons[i], details[i]); // 처음에는 설명 접기
+      buttons[i].addEventListener('click', function () {
+        toggleDetail(buttons[i], details[i]);
+      });
+    }
+  </script>
 </body>
 </html>
