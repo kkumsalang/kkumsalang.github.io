@@ -1,135 +1,568 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>kkumsalang | 1학년 포트폴리오</title>
-  <style>
-    /* CSS: 색상, 여백, 카드 배치 */
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #e0e7f0; color: #1d2b40; font: 16px/1.65 'Malgun Gothic', sans-serif; }
-    .wrap { width: 92%; max-width: 1040px; margin: 0 auto; }
-    header { background: #253851; color: #fff; padding: 16px 0; }
-    nav a { display: inline-block; margin: 4px 14px 4px 0; color: #edf3ff; text-decoration: none; }
-    nav a:hover, nav a:focus { text-decoration: underline; }
-    #intro { padding: 65px 0; background: linear-gradient(135deg, #c1d1e7, #dce7ec); }
-    h1, h2, h3 { line-height: 1.25; }
-    h1 { font-size: 46px; margin: 10px 0 18px; }
-    .label { color: #304f76; font-weight: bold; }
-    .lead { max-width: 600px; }
-    .cta, button { display: inline-block; background: #304e75; color: #fff; padding: 8px 14px; border: 0; border-radius: 6px; text-decoration: none; font: inherit; cursor: pointer; }
-    .cta:hover, button:hover { background: #213856; }
-    .area { margin: 40px auto; }
-    .cards { overflow: hidden; }
-    .card { float: left; width: 32%; margin-right: 2%; margin-bottom: 12px; padding: 16px; background: #eff3f8; border: 1px solid #b6c5d7; border-radius: 12px; }
-    .card:last-child { margin-right: 0; }
-    .card h3 { margin-top: 0; }
-    #goals ol { background: #eff3f8; padding: 16px 36px; border-left: 4px solid #50729d; }
-    #goals li { margin: 6px 0; }
-    footer { background: #253851; color: #fff; padding: 18px 0; }
-    footer a { color: #e3efff; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA 다저스 2026 선수 소개</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: #12263f;
+  line-height: 1.5;
+  /* 파란 핀스트라이프 배경 */
+  background: repeating-linear-gradient(90deg, #f3f7fb 0 38px, #e9f0f8 38px 40px);
+}
 
-    /* 화면이 좁으면 가로로 놓인 카드를 세로로 쌓습니다. */
-    @media (max-width: 720px) {
-      h1 { font-size: 33px; }
-      #intro { padding: 44px 0; }
-      .card { float: none; width: 100%; margin-right: 0; }
-    }
-  </style>
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- 헤더 ---------- */
+header {
+  position: relative;
+  background: radial-gradient(120% 140% at 85% -20%, #1a7bc4 0, #005A9C 45%, #0a2a4d 100%);
+  color: white;
+  padding: 52px 0 40px 0;
+}
+
+/* 헤더 아래 야구공 실밥 느낌의 빨간 점선 */
+header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 0;
+  border-bottom: 3px dashed #ef3e42;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.mark {
+  width: 52px;
+  height: 52px;
+  line-height: 52px;
+  margin-right: 14px;
+  border-radius: 50%;
+  background-color: white;
+  color: #005A9C;
+  text-align: center;
+  font-weight: bold;
+  font-size: 24px;
+  font-style: italic;
+  font-family: Georgia, serif;
+  border: 3px solid #ef3e42;
+}
+
+header h1 {
+  margin: 0;
+  font-family: "Snell Roundhand", "Brush Script MT", "Segoe Script", cursive;
+  font-style: italic;
+  font-size: 68px;
+  line-height: 1;
+}
+
+.yr {
+  margin-top: 6px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+header p {
+  color: #cfe2f5;
+  margin: 6px 0 0 0;
+  font-size: 14px;
+}
+
+nav {
+  margin-top: 24px;
+}
+
+nav input {
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background-color: transparent;
+  color: white;
+  padding: 8px 20px;
+  margin-right: 8px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* ---------- 선수 카드 ---------- */
+#list {
+  padding-top: 20px;
+  padding-bottom: 50px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 30px 0 14px 0;
+  color: #0a2a4d;
+}
+
+/* 제목 앞의 야구공 모양 */
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background-color: white;
+  border: 2px solid #ef3e42;
+  box-shadow: inset 5px 0 0 -3px #ef3e42, inset -5px 0 0 -3px #ef3e42;
+}
+
+h2 span {
+  font-size: 14px;
+  color: #5b6b80;
+}
+
+/* 부모에 overflow: hidden, 자식에 float: left */
+.group {
+  overflow: hidden;
+}
+
+.card {
+  position: relative;
+  float: left;
+  width: 174px;
+  margin: 7px;
+  padding: 16px 16px 14px 16px;
+  background-color: white;
+  border: 1px solid #d6e1ee;
+  border-top: 5px solid #005A9C;
+  border-radius: 4px 4px 14px 14px;
+  overflow: hidden;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  border-top-color: #ef3e42;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 90, 156, 0.15);
+}
+
+.card p {
+  position: relative;
+  margin: 3px 0;
+}
+
+/* 카드 배경의 외곽선 등번호 */
+.no {
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 64px;
+  line-height: 1;
+  font-family: Georgia, serif;
+  color: transparent;
+  -webkit-text-stroke: 2px #d9e6f4;
+}
+
+.pos {
+  font-size: 12px;
+  font-weight: bold;
+  color: #ef3e42;
+}
+
+.nm {
+  font-size: 17px;
+  font-weight: bold;
+  color: #0a2a4d;
+}
+
+.lbl {
+  font-size: 12px;
+  color: #5b6b80;
+}
+
+.big {
+  margin-top: 12px !important;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1.1;
+  color: #005A9C;
+}
+
+/* ---------- 팝업 ---------- */
+#popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(5, 20, 40, 0.7);
+  overflow: auto;
+  z-index: 100;
+}
+
+#popupBox {
+  position: relative;
+  width: 440px;
+  max-width: 94%;
+  margin: 30px auto;
+  background-color: white;
+  border-top: 6px solid #ef3e42;
+  border-radius: 6px 6px 18px 18px;
+  overflow: hidden;
+}
+
+#closeBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.45);
+  color: white;
+  font-size: 16px;
+}
+
+#popPhoto {
+  position: relative;
+  height: 400px;
+  line-height: 400px;
+  text-align: center;
+  background: radial-gradient(100% 100% at 50% 0, #1a7bc4, #0a2a4d);
+  color: white;
+  font-size: 64px;
+  font-weight: bold;
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+
+#popPhoto img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: none;
+}
+
+#popInfo {
+  padding: 18px 20px 22px 20px;
+}
+
+#popInfo h3 {
+  margin: 0;
+  font-size: 24px;
+  color: #0a2a4d;
+}
+
+#popSub {
+  color: #5b6b80;
+  font-size: 14px;
+  margin: 2px 0 14px 0;
+}
+
+#popInfo b {
+  font-size: 13px;
+  color: #ef3e42;
+}
+
+#popInfo table {
+  width: 100%;
+  border-spacing: 8px;
+  margin: 2px -8px 6px -8px;
+  text-align: center;
+}
+
+#popInfo td {
+  background-color: #005A9C;
+  color: white;
+  border-radius: 6px;
+  padding: 10px 4px;
+}
+
+#popInfo td strong {
+  font-size: 20px;
+}
+
+#popInfo td span {
+  font-size: 12px;
+  color: #cfe2f5;
+}
+
+#popNote {
+  margin: 14px 0 0 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #b3262a;
+  background-color: #fde8e9;
+  border-radius: 6px;
+}
+
+/* ---------- 푸터 ---------- */
+footer {
+  background-color: #0a2a4d;
+  color: #a9bdd4;
+  padding: 26px 0 40px 0;
+  font-size: 13px;
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 520px) {
+  header h1 {
+    font-size: 46px;
+  }
+  .card {
+    float: none;
+    width: auto;
+    margin: 8px 0;
+  }
+  #popPhoto {
+    height: 320px;
+    line-height: 320px;
+  }
+}
+</style>
 </head>
 <body>
-  <!-- HTML: 메뉴와 네 개의 소개 섹션 -->
-  <header>
-    <nav class="wrap" aria-label="페이지 메뉴">
-      <a href="#intro">소개</a>
-      <a href="#skills">관심 분야</a>
-      <a href="#goals">학습 계획</a>
-      <a href="#tmi">TMI</a>
+
+<header>
+  <div class="wrap">
+    <div class="logo">
+      <div class="mark">LA</div>
+      <div>
+        <h1>Dodgers</h1>
+        <div class="yr">로스앤젤레스 다저스 2026 선수단</div>
+      </div>
+    </div>
+    <p>정규시즌 종료 기준, 포스트시즌 제외. 카드를 누르면 선수 사진과 기록이 열립니다.</p>
+    <nav>
+      <input type="button" id="btn_all" value="전체" onclick="setFilter('all')">
+      <input type="button" id="btn_bat" value="타자" onclick="setFilter('bat')">
+      <input type="button" id="btn_pit" value="투수" onclick="setFilter('pit')">
     </nav>
-  </header>
-  <main>
-    <section id="intro">
-      <div class="wrap">
-        <p class="label">KKUMSALANG / 컴퓨터공학과 1학년</p>
-        <h1>배운 것을 직접 만들어 봅니다.</h1>
-        <p class="lead">안녕하세요, 고예찬입니다. C와 파이썬으로 프로그래밍 기초를 공부하고, HTML·CSS·JavaScript로 직접 웹페이지를 만들고 있습니다. 앞으로는 AI와 앱 개발에도 도전해 보고 싶습니다.</p>
-        <a class="cta" href="#skills">관심 분야 보기</a>
-      </div>
-    </section>
+  </div>
+</header>
 
-    <section class="wrap area" id="skills">
-      <p class="label">01 / INTERESTS</p>
-      <h2>관심 분야</h2>
-      <p>버튼을 누르면 각 분야에서 해 보고 싶은 일이 펼쳐집니다.</p>
-      <div class="cards">
-        <article class="card">
-          <h3>웹 개발</h3>
-          <p>HTML과 CSS로 화면을 만들고 JavaScript로 동작을 구현합니다.</p>
-          <button class="detail-button" type="button" aria-controls="detail-web" aria-expanded="true">설명 접기</button>
-          <p class="detail" id="detail-web">휴대폰과 PC에서 모두 보기 편한 개인 포트폴리오를 만들고 싶습니다.</p>
-        </article>
-        <article class="card">
-          <h3>AI와 데이터</h3>
-          <p>파이썬을 배우면서 데이터 분석과 머신러닝에 관심을 갖게 됐습니다.</p>
-          <button class="detail-button" type="button" aria-controls="detail-ai" aria-expanded="true">설명 접기</button>
-          <p class="detail" id="detail-ai">좋아하는 야구의 타격 기록을 정리하고 선수들의 OPS를 비교해 보고 싶습니다.</p>
-        </article>
-        <article class="card">
-          <h3>모바일 앱 개발</h3>
-          <p>React Native와 Flutter 같은 앱 개발 도구에 관심이 있습니다.</p>
-          <button class="detail-button" type="button" aria-controls="detail-app" aria-expanded="true">설명 접기</button>
-          <p class="detail" id="detail-app">생활 속에서 자주 쓰는 기록을 편하게 남길 수 있는 작은 앱을 만들어 보고 싶습니다.</p>
-        </article>
-      </div>
-    </section>
+<!-- 선수 카드가 JavaScript로 채워지는 영역 -->
+<section id="list" class="wrap"></section>
 
-    <section class="wrap area" id="goals">
-      <p class="label">02 / ROADMAP</p>
-      <h2>1학년 학습 계획</h2>
-      <ol>
-        <li>HTML·CSS·JavaScript를 익히고 반응형 웹사이트 만들기</li>
-        <li>C언어와 파이썬을 공부해서 마스터하기</li>
-        <li>완성한 프로젝트를 GitHub 포트폴리오에 정리하기</li>
-        <li>알고리즘과 자료구조 문제 풀기</li>
-        <li>개발 커뮤니티나 동아리에서 팀 프로젝트에 참여하기</li>
-      </ol>
-    </section>
+<!-- 선수 팝업 (처음에는 display: none 으로 숨겨져 있음) -->
+<div id="popup" onclick="closePopup()">
+  <div id="popupBox" onclick="event.stopPropagation()">
+    <input type="button" id="closeBtn" value="X" onclick="closePopup()">
+    <div id="popPhoto"><span id="popInitial"></span><img id="popImg" alt=""></div>
+    <div id="popInfo">
+      <h3 id="popName"></h3>
+      <p id="popSub"></p>
+      <div id="popStats"></div>
+      <p id="popNote"></p>
+    </div>
+  </div>
+</div>
 
-    <section class="wrap area" id="tmi">
-      <p class="label">03 / AFTER CLASS</p>
-      <h2>개발 밖에서의 나</h2>
-      <div class="cards">
-        <article class="card"><h3>⚾ 야구</h3><p>주말에 야구를 보는것을 즐기고, 경기 기록을 보면서 선수들의 타격 특징을 비교하는 것도 좋아합니다.</p></article>
-        <article class="card"><h3>♟️ 체스</h3><p>온라인으로 체스를 두며 상대가 다음에 어떤 수를 둘지 생각하는 과정이 재미있습니다.</p></article>
-        <article class="card"><h3>🎮 게임</h3><p>리그오브레전드란 게임을 좋아하여, 티어를 올리는것에 흥미를 느낍니다.</p></article>
-      </div>
-    </section>
-  </main>
-  <footer><div class="wrap"><a href="https://github.com/kkumsalang">GitHub 프로필</a> · kkumsalang의 개인 웹사이트</div></footer>
+<footer>
+  <div class="wrap">
+    기록 출처: FanGraphs 다저스 팀 페이지(2026-12-09 확인). OPS는 출루율+장타율로 계산했고, 타율·wRC+·fWAR·방어율·FIP는 FanGraphs 수치입니다. 투수 카드는 선발/구원 구분 기록입니다. 등번호는 Baseball-Reference 기준이고, 사진은 images 폴더의 파일이며(나무위키 등 인터넷 공개 이미지), 사진이 없는 선수는 이니셜로 표시됩니다.
+  </div>
+</footer>
 
-  <script>
-    // JavaScript: 버튼과 설명을 선택하고, 클릭 이벤트를 등록합니다.
-    let buttons = document.querySelectorAll('.detail-button');
-    let details = document.querySelectorAll('.detail');
+<script>
+// 선수 데이터
+// bat = [타율, OPS, wRC+, fWAR]   pit = [평균자책점, FIP, fWAR]
+// img = 선수 사진 파일 경로 (images 폴더)
+let players = [
+  {n:"Shohei Ohtani",img:"images/ohtani.webp",k:"오타니 쇼헤이",pos:"DH / SP",no:17,bat:[".275",".889",139,3.7],pit:["1.79","2.61",2.9]},
+  {n:"Mookie Betts",img:"images/betts.webp",k:"무키 베츠",pos:"SS",no:50,bat:[".257",".780",114,3.7]},
+  {n:"Freddie Freeman",img:"images/freeman.webp",k:"프레디 프리먼",pos:"1B",no:5,bat:[".288",".792",120,2.6]},
+  {n:"Kyle Tucker",img:"images/tucker.webp",k:"카일 터커",pos:"RF",no:23,bat:[".233",".715",100,0.9]},
+  {n:"Andy Pages",img:"images/pages.jpg",k:"앤디 페이지스",pos:"CF",no:44,bat:[".274",".811",123,4.5]},
+  {n:"Max Muncy",img:"images/muncy.webp",k:"맥스 먼시",pos:"3B",no:13,bat:[".252",".838",129,4.1]},
+  {n:"Will Smith",img:"images/smith.webp",k:"윌 스미스",pos:"C",no:16,bat:[".260",".781",118,1.7]},
+  {n:"Tommy Edman",img:"images/edman.webp",k:"토미 에드먼",pos:"2B",no:25,bat:[".247",".714",101,1.3]},
+  {n:"Teoscar Hernández",img:"images/hernandez.webp",k:"테오스카 에르난데스",pos:"OF",no:37,bat:[".267",".759",110,1.2]},
+  {n:"Dalton Rushing",img:"images/rushing.webp",k:"달튼 러싱",pos:"C",no:68,bat:[".246",".788",117,1.1],note:"2026-10-21 토미존 수술(인터널 브레이스)"},
+  {n:"Yoshinobu Yamamoto",img:"images/yamamoto.webp",k:"야마모토 요시노부",pos:"SP",no:18,pit:["2.53","3.33",4.7]},
+  {n:"Tyler Glasnow",img:"images/glasnow.jpg",k:"타일러 글래스노",pos:"SP",no:31,pit:["3.53","2.73",2.4]},
+  {n:"Tarik Skubal",img:"images/skubal.jpg",k:"타릭 스쿠발",pos:"SP",no:29,pit:["2.61","2.36",2.2],note:"시즌 후 FA, 메츠와 계약(9년 4.5억 달러)"},
+  {n:"Blake Snell",img:"images/snell.webp",k:"블레이크 스넬",pos:"SP",no:7,pit:["1.90","1.72",1.9]},
+  {n:"Justin Wrobleski",img:"images/wrobleski.webp",k:"저스틴 로블레스키",pos:"SP",no:70,pit:["3.58","4.23",1.8]},
+  {n:"Emmet Sheehan",img:"images/sheehan.jpg",k:"에밋 시언",pos:"SP",no:80,pit:["4.79","4.47",1.3]},
+  {n:"Roki Sasaki",img:"images/sasaki.webp",k:"사사키 로키",pos:"SP",no:11,pit:["4.60","4.87",0.9]},
+  {n:"Eric Lauer",img:"images/lauer.webp",k:"에릭 라우어",pos:"SP",no:33,pit:["4.92","5.49",0.2],note:"시즌 후 FA"},
+  {n:"Tanner Scott",img:"images/scott.jpg",k:"태너 스콧",pos:"RP",no:66,pit:["2.69","2.09",2.4]},
+  {n:"Edgardo Henriquez",img:"images/henriquez.webp",k:"에드가르도 엔리케스",pos:"RP",no:60,pit:["2.90","2.52",1.4]},
+  {n:"Alex Vesia",img:"images/vesia.jpg",k:"알렉스 베시아",pos:"RP",no:51,pit:["2.64","3.10",1.2],note:"시즌 후 FA, 메츠와 계약"},
+  {n:"Jack Dreyer",img:"images/dreyer.jpg",k:"잭 드레이어",pos:"RP",no:86,pit:["3.12","3.58",0.8]},
+  {n:"Will Klein",img:"images/klein.webp",k:"윌 클라인",pos:"RP",no:61,pit:["3.58","3.21",0.6]},
+  {n:"Kyle Hurt",img:"images/hurt.webp",k:"카일 허트",pos:"RP",no:63,pit:["3.89","3.55",0.5]},
+  {n:"Evan Phillips",img:"images/phillips.webp",k:"에반 필립스",pos:"RP",no:59,pit:["3.46","3.87",0.3],note:"시즌 후 FA, 브레이브스와 계약"},
+  {n:"Brock Stewart",img:"images/stewart.webp",k:"브록 스튜어트",pos:"RP",no:41,pit:["2.81","3.92",0.3]},
+  {n:"Blake Treinen",img:"images/treinen.webp",k:"블레이크 트레이넨",pos:"RP",no:49,pit:["3.64","3.74",0.3],note:"시즌 후 FA"}
+];
 
-    function toggleDetail(button, detail) {
-      if (detail.style.display === 'none') {
-        detail.style.display = 'block';
-        button.textContent = '설명 접기';
-        button.setAttribute('aria-expanded', 'true');
-      } else {
-        detail.style.display = 'none';
-        button.textContent = '설명 펼치기';
-        button.setAttribute('aria-expanded', 'false');
-      }
+let filter = 'all';
+
+// 선수 1명의 카드 HTML 만들기
+function makeCard(i) {
+  let p = players[i];
+  let big = '';
+  let label = '';
+  if (p.bat) {
+    big = p.bat[0];
+    label = '타율';
+  } else {
+    big = p.pit[0];
+    label = '평균자책점';
+  }
+
+  let html = '<div class="card" onclick="openPopup(' + i + ')">';
+  html += '<span class="no">' + p.no + '</span>';
+  html += '<p class="pos">' + p.pos + '</p>';
+  html += '<p class="nm">' + p.k + '</p>';
+  html += '<p class="lbl">' + p.n + '</p>';
+  html += '<p class="big">' + big + '</p>';
+  html += '<p class="lbl">' + label + '</p>';
+  html += '</div>';
+  return html;
+}
+
+// 선수 목록 화면 그리기
+function showList() {
+  let batHtml = '';
+  let pitHtml = '';
+  let batCount = 0;
+  let pitCount = 0;
+
+  for (let i = 0; i < players.length; i++) {
+    if (players[i].bat) {
+      batHtml += makeCard(i);
+      batCount++;
+    } else {
+      pitHtml += makeCard(i);
+      pitCount++;
     }
+  }
 
-    for (let i = 0; i < buttons.length; i++) {
-      toggleDetail(buttons[i], details[i]); // 처음에는 설명 접기
-      buttons[i].addEventListener('click', function () {
-        toggleDetail(buttons[i], details[i]);
-      });
+  let result = '';
+  if (filter != 'pit') {
+    result += '<h2>타자 <span>' + batCount + '명</span></h2>';
+    result += '<div class="group">' + batHtml + '</div>';
+  }
+  if (filter != 'bat') {
+    result += '<h2>투수 <span>' + pitCount + '명</span></h2>';
+    result += '<div class="group">' + pitHtml + '</div>';
+  }
+  document.getElementById('list').innerHTML = result;
+}
+
+// 필터 버튼 눌렀을 때
+function setFilter(f) {
+  filter = f;
+  let names = ['all', 'bat', 'pit'];
+  for (let i = 0; i < names.length; i++) {
+    let btn = document.getElementById('btn_' + names[i]);
+    if (names[i] == f) {
+      btn.style.backgroundColor = 'white';
+      btn.style.color = '#005A9C';
+      btn.style.borderColor = 'white';
+    } else {
+      btn.style.backgroundColor = 'transparent';
+      btn.style.color = 'white';
+      btn.style.borderColor = 'rgba(255, 255, 255, 0.4)';
     }
-  </script>
+  }
+  showList();
+}
+
+// 기록 칸(표) HTML 만들기
+function statBoxes(heads, vals) {
+  let t = '<table><tr>';
+  for (let i = 0; i < heads.length; i++) {
+    t += '<td><strong>' + vals[i] + '</strong><br><span>' + heads[i] + '</span></td>';
+  }
+  t += '</tr></table>';
+  return t;
+}
+
+// 선수 사진 보이기 (사진 파일이 있으면 img, 없으면 이니셜이 그대로 보임)
+function showPhoto(p) {
+  let img = document.getElementById('popImg');
+  if (p.img) {
+    // 사진 파일을 못 찾으면 사진을 숨기고 이니셜을 보여줌
+    img.onerror = function () {
+      img.style.display = 'none';
+    };
+    img.src = p.img;
+    img.alt = '';
+    img.style.display = 'block';
+  } else {
+    img.style.display = 'none';
+  }
+}
+
+// 카드를 눌렀을 때 팝업 열기
+function openPopup(i) {
+  let p = players[i];
+
+  // 이니셜 (사진이 없을 때 보임)
+  let words = p.n.split(' ');
+  document.getElementById('popInitial').innerHTML = words[0].charAt(0) + words[words.length - 1].charAt(0);
+  showPhoto(p);
+
+  document.getElementById('popName').innerHTML = p.k;
+  document.getElementById('popSub').innerHTML = p.n + ' · ' + p.pos + ' · 등번호 ' + p.no;
+
+  let stats = '';
+  if (p.bat) {
+    if (p.pit) {
+      stats += '<b>타자 기록</b>';
+    } else {
+      stats += '<b>2026 정규시즌</b>';
+    }
+    stats += statBoxes(['타율', 'OPS', 'wRC+', 'fWAR'], p.bat);
+  }
+  if (p.pit) {
+    if (p.bat) {
+      stats += '<b>투수 기록</b>';
+    } else {
+      stats += '<b>2026 정규시즌</b>';
+    }
+    stats += statBoxes(['평균자책점', 'FIP', 'fWAR'], p.pit);
+  }
+  document.getElementById('popStats').innerHTML = stats;
+
+  let note = document.getElementById('popNote');
+  if (p.note) {
+    note.innerHTML = p.note;
+    note.style.display = 'block';
+  } else {
+    note.style.display = 'none';
+  }
+
+  document.getElementById('popup').style.display = 'block';
+}
+
+// 팝업 닫기
+function closePopup() {
+  document.getElementById('popup').style.display = 'none';
+}
+
+// 페이지가 열리면 처음 화면 그리기
+window.onload = function () {
+  setFilter('all');
+};
+</script>
 </body>
 </html>
